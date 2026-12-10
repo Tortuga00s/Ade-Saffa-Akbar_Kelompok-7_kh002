@@ -56,7 +56,7 @@ class SplashScreen extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    l10n.text('nimIdentity'),
+                    l10n.nimIdentity,
                     style: textTheme.labelLarge?.copyWith(
                       color: colorScheme.onPrimary,
                       fontWeight: FontWeight.bold,
@@ -65,7 +65,7 @@ class SplashScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  l10n.text('appTitle'),
+                  l10n.appTitle,
                   style: textTheme.headlineMedium?.copyWith(
                     color: colorScheme.onPrimary,
                     fontWeight: FontWeight.bold,
@@ -74,7 +74,7 @@ class SplashScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  l10n.text('packetTitle'),
+                  l10n.packetTitle,
                   style: textTheme.titleSmall?.copyWith(
                     color: colorScheme.onPrimary.withValues(alpha: 0.9),
                   ),
@@ -82,7 +82,7 @@ class SplashScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  l10n.text('splashSubtitle'),
+                  l10n.splashSubtitle,
                   style: textTheme.bodyMedium?.copyWith(
                     color: colorScheme.onPrimary.withValues(alpha: 0.88),
                   ),
@@ -102,7 +102,7 @@ class SplashScreen extends StatelessWidget {
                     ),
                     icon: const Icon(Icons.login_rounded),
                     label: Text(
-                      l10n.text('enterSystem'),
+                      l10n.enterSystem,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,

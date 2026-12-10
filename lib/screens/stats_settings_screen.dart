@@ -24,7 +24,7 @@ class StatsSettingsScreen extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(l10n.appBarTitle('statsSettingsTitle')),
+            title: Text('#071 | ${l10n.statsSettingsTitle}'),
             actions: [
               ThemeSwitchAction(controller: controller),
             ],
@@ -34,7 +34,7 @@ class StatsSettingsScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: [
               Text(
-                l10n.text('statisticsSection'),
+                l10n.statisticsSection,
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
@@ -45,7 +45,7 @@ class StatsSettingsScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _StatCard(
-                      label: l10n.text('totalLoans'),
+                      label: l10n.totalLoans,
                       value: total.toString(),
                       color: colorScheme.secondary,
                       icon: Icons.inventory_2_outlined,
@@ -54,7 +54,7 @@ class StatsSettingsScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: _StatCard(
-                      label: l10n.text('borrowedCount'),
+                      label: l10n.borrowedCount,
                       value: borrowed.toString(),
                       color: colorScheme.primary,
                       icon: Icons.pending_actions_rounded,
@@ -63,7 +63,7 @@ class StatsSettingsScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: _StatCard(
-                      label: l10n.text('returnedCount'),
+                      label: l10n.returnedCount,
                       value: returned.toString(),
                       color: Colors.green,
                       icon: Icons.check_circle_outline_rounded,
@@ -79,7 +79,7 @@ class StatsSettingsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${l10n.text('borrowed')} vs ${l10n.text('returned')}',
+                        '${l10n.borrowed} vs ${l10n.returned}',
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                       const SizedBox(height: 10),
@@ -94,7 +94,7 @@ class StatsSettingsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '$borrowed ${l10n.text('borrowed')} / $returned ${l10n.text('returned')}',
+                        '$borrowed ${l10n.borrowed} / $returned ${l10n.returned}',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
@@ -103,7 +103,7 @@ class StatsSettingsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               Text(
-                l10n.text('settingsSection'),
+                l10n.settingsSection,
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
@@ -116,15 +116,15 @@ class StatsSettingsScreen extends StatelessWidget {
                     SwitchListTile(
                       key: const Key('theme_switch'),
                       secondary: const Icon(Icons.dark_mode_outlined),
-                      title: Text(l10n.text('darkMode')),
-                      subtitle: Text(l10n.text('darkModeSubtitle')),
+                      title: Text(l10n.darkMode),
+                      subtitle: Text(l10n.darkModeSubtitle),
                       value: controller.isDarkMode,
                       onChanged: controller.toggleTheme,
                     ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.language_rounded),
-                      title: Text(l10n.text('language')),
+                      title: Text(l10n.language),
                       trailing: SegmentedButton<String>(
                         segments: const [
                           ButtonSegment(value: 'id', label: Text('ID')),
@@ -141,7 +141,7 @@ class StatsSettingsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 22),
               Text(
-                l10n.text('profileSection'),
+                l10n.profileSection,
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
@@ -159,11 +159,11 @@ class StatsSettingsScreen extends StatelessWidget {
                     ),
                   ),
                   title: Text(
-                    l10n.text('studentName'),
+                    l10n.studentName,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   subtitle: Text(
-                    '${l10n.text('studentNim')}\n${l10n.text('studentClass')}',
+                    '${l10n.studentNim}\n${l10n.studentClass}',
                   ),
                   isThreeLine: true,
                 ),

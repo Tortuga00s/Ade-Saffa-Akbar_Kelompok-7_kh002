@@ -57,7 +57,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
       SnackBar(
         content: Text(
           result.message ??
-              '${l10n.text('locationCaptured')}: ${result.latitude.toStringAsFixed(5)}, ${result.longitude.toStringAsFixed(5)}',
+              '${l10n.locationCaptured}: ${result.latitude.toStringAsFixed(5)}, ${result.longitude.toStringAsFixed(5)}',
         ),
       ),
     );
@@ -67,6 +67,13 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final l10n = AppLocalizations.of(context);
+    if (_latitude == null || _longitude == null) {
+      final loc =
+          await widget.controller.locationService.getCurrentLabLocation();
+      _latitude = loc.latitude;
+      _longitude = loc.longitude;
+    }
+
     final apiSuccess = await widget.controller.addLoan(
       equipmentName: _equipmentController.text,
       borrowerName: _borrowerController.text,
@@ -80,9 +87,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          apiSuccess
-              ? l10n.text('loanAddedSuccess')
-              : l10n.text('loanAddedLocalOnly'),
+          apiSuccess ? l10n.loanAddedSuccess : l10n.loanAddedLocalOnly,
         ),
       ),
     );
@@ -101,7 +106,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(l10n.appBarTitle('addLoanTitle')),
+            title: Text('#071 | ${l10n.addLoanTitle}'),
             actions: [
               ThemeSwitchAction(controller: widget.controller),
             ],
@@ -114,7 +119,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    l10n.text('quickSelect'),
+                    l10n.quickSelect,
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                   const SizedBox(height: 8),
@@ -135,13 +140,13 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                     key: const Key('equipment_field'),
                     controller: _equipmentController,
                     decoration: InputDecoration(
-                      labelText: l10n.text('equipmentName'),
-                      hintText: l10n.text('equipmentHint'),
+                      labelText: l10n.equipmentName,
+                      hintText: l10n.equipmentHint,
                       prefixIcon: const Icon(Icons.devices_other_rounded),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return l10n.text('validationEmptyEquipment');
+                        return l10n.validationEmptyEquipment;
                       }
                       return null;
                     },
@@ -151,13 +156,13 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                     key: const Key('borrower_field'),
                     controller: _borrowerController,
                     decoration: InputDecoration(
-                      labelText: l10n.text('borrowerName'),
-                      hintText: l10n.text('borrowerHint'),
+                      labelText: l10n.borrowerName,
+                      hintText: l10n.borrowerHint,
                       prefixIcon: const Icon(Icons.person_outline_rounded),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return l10n.text('validationEmptyBorrower');
+                        return l10n.validationEmptyBorrower;
                       }
                       return null;
                     },
@@ -167,13 +172,13 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                     key: const Key('lab_field'),
                     controller: _labController,
                     decoration: InputDecoration(
-                      labelText: l10n.text('labLocation'),
-                      hintText: l10n.text('labHint'),
+                      labelText: l10n.labLocation,
+                      hintText: l10n.labHint,
                       prefixIcon: const Icon(Icons.science_outlined),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return l10n.text('validationEmptyLab');
+                        return l10n.validationEmptyLab;
                       }
                       return null;
                     },
@@ -184,8 +189,8 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                     controller: _notesController,
                     maxLines: 2,
                     decoration: InputDecoration(
-                      labelText: l10n.text('notes'),
-                      hintText: l10n.text('notesHint'),
+                      labelText: l10n.notes,
+                      hintText: l10n.notesHint,
                       prefixIcon: const Icon(Icons.note_alt_outlined),
                     ),
                   ),
@@ -207,7 +212,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                                 child: Text(
                                   _latitude != null && _longitude != null
                                       ? '${_latitude!.toStringAsFixed(5)}, ${_longitude!.toStringAsFixed(5)}'
-                                      : l10n.text('locationNotCaptured'),
+                                      : l10n.locationNotCaptured,
                                   style: Theme.of(context).textTheme.bodyMedium,
                                 ),
                               ),
@@ -230,8 +235,8 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                                 : const Icon(Icons.gps_fixed_rounded),
                             label: Text(
                               _isGettingLocation
-                                  ? l10n.text('gettingLocation')
-                                  : l10n.text('getLocation'),
+                                  ? l10n.gettingLocation
+                                  : l10n.getLocation,
                             ),
                           ),
                         ],
@@ -257,9 +262,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
                           )
                         : const Icon(Icons.send_rounded),
                     label: Text(
-                      isSubmitting
-                          ? l10n.text('submitting')
-                          : l10n.text('submitLoan'),
+                      isSubmitting ? l10n.submitting : l10n.submitLoan,
                     ),
                   ),
                 ],

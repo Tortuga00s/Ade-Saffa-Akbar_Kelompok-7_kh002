@@ -1,17 +1,45 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unprak/main.dart';
+import 'package:unprak/models/lab_loan.dart';
 import 'package:unprak/providers/app_controller.dart';
 import 'package:unprak/services/api_service.dart';
 import 'package:unprak/services/local_storage_service.dart';
 
-Future<AppController> _createTestController(Directory tempDir) async {
-  SharedPreferences.setMockInitialValues({});
+class InMemoryStorageService extends LocalStorageService {
+  List<LabLoan> _loans = [];
+  ThemeMode _themeMode = ThemeMode.light;
+  Locale _locale = const Locale('id');
+
+  @override
+  Future<List<LabLoan>> loadLoans() async => List.of(_loans);
+
+  @override
+  Future<void> saveLoans(List<LabLoan> loans) async {
+    _loans = List.of(loans);
+  }
+
+  @override
+  Future<ThemeMode> loadThemeMode() async => _themeMode;
+
+  @override
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    _themeMode = mode;
+  }
+
+  @override
+  Future<Locale> loadLocale() async => _locale;
+
+  @override
+  Future<void> saveLocale(Locale locale) async {
+    _locale = locale;
+  }
+}
+
+Future<AppController> _createTestController() async {
   final mockClient = MockClient((request) async {
     if (request.method == 'GET') {
       return http.Response(
@@ -30,9 +58,7 @@ Future<AppController> _createTestController(Directory tempDir) async {
 
   final controller = AppController(
     apiService: ApiService(client: mockClient),
-    storageService: LocalStorageService(
-      directoryProvider: () async => tempDir,
-    ),
+    storageService: InMemoryStorageService(),
   );
   await controller.initialize();
   return controller;
@@ -42,14 +68,7 @@ void main() {
   testWidgets(
       'Tahap 3 & 4: Splash, Drawer, GridView 2 kolom, AppBar #071 & Switch, Form validation',
       (WidgetTester tester) async {
-    final tempDir = await Directory.systemTemp.createTemp('widget_test_1');
-    addTearDown(() async {
-      if (await tempDir.exists()) {
-        await tempDir.delete(recursive: true);
-      }
-    });
-
-    final controller = await _createTestController(tempDir);
+    final controller = await _createTestController();
     await tester.pumpWidget(LabLendApp(controller: controller));
     await tester.pumpAndSettle();
 
@@ -61,7 +80,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Tahap 4: Home Screen (AppBar #071 | ..., GridView 2 kolom, Switch Tema di AppBar)
-    expect(find.text('#071 | Daftar Alat Lab'), findsOneWidget);
+    expect(find.text('#071 | Peminjaman Alat Lab'), findsOneWidget);
     expect(find.byKey(const Key('appbar_theme_switch')), findsOneWidget);
 
     final gridFinder = find.byType(GridView);
@@ -80,26 +99,19 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
 
-    expect(find.text('#071 | Pinjam Alat Baru'), findsOneWidget);
+    expect(find.text('#071 | Pinjam Alat'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('submit_loan_button')));
     await tester.tap(find.byKey(const Key('submit_loan_button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Nama alat tidak boleh kosong'), findsOneWidget);
-    expect(find.text('Nama peminjam tidak boleh kosong'), findsOneWidget);
+    expect(find.text('Masukkan nama alat'), findsNWidgets(2));
+    expect(find.text('Masukkan nama peminjam'), findsNWidgets(2));
   });
 
   testWidgets(
       'Tahap 5: Detail ubah status, DELETE item, & Statistik/Pengaturan (ID/EN)',
       (WidgetTester tester) async {
-    final tempDir = await Directory.systemTemp.createTemp('widget_test_2');
-    addTearDown(() async {
-      if (await tempDir.exists()) {
-        await tempDir.delete(recursive: true);
-      }
-    });
-
-    final controller = await _createTestController(tempDir);
+    final controller = await _createTestController();
     await tester.pumpWidget(LabLendApp(controller: controller));
     await tester.pumpAndSettle();
 
@@ -110,21 +122,21 @@ void main() {
     await tester.tap(find.text('Router Mikrotik RB750'));
     await tester.pumpAndSettle();
 
-    expect(find.text('#071 | Detail Peminjaman'), findsOneWidget);
+    expect(find.text('#071 | Status Peminjaman'), findsOneWidget);
     await tester.tap(find.byKey(const Key('toggle_status_button')));
     await tester.pumpAndSettle();
 
     expect(controller.loans.first.isReturned, isTrue);
 
     // Kembali ke Home, lalu hapus item kedua via tombol delete di card
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('delete_item_2')));
     await tester.pumpAndSettle();
     expect(controller.totalCount, 1);
 
     // Buka Drawer -> Statistik & Pengaturan
-    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Statistik & Pengaturan'));
     await tester.pumpAndSettle();

@@ -33,14 +33,14 @@ class AppDrawer extends StatelessWidget {
               ),
             ),
             accountName: Text(
-              l10n.text('studentName'),
+              l10n.studentName,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            accountEmail: Text(l10n.text('nimIdentity')),
+            accountEmail: Text(l10n.nimIdentity),
           ),
           ListTile(
             leading: const Icon(Icons.grid_view_rounded),
-            title: Text(l10n.text('navHome')),
+            title: Text(l10n.navHome),
             selected: currentRoute == '/home',
             onTap: () {
               Navigator.pop(context);
@@ -51,7 +51,7 @@ class AppDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.add_box_outlined),
-            title: Text(l10n.text('navAdd')),
+            title: Text(l10n.navAdd),
             selected: currentRoute == '/add',
             onTap: () {
               Navigator.pop(context);
@@ -62,7 +62,7 @@ class AppDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.bar_chart_rounded),
-            title: Text(l10n.text('navStats')),
+            title: Text(l10n.navStats),
             selected: currentRoute == '/stats',
             onTap: () {
               Navigator.pop(context);
@@ -76,7 +76,7 @@ class AppDrawer extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              l10n.text('packetTitle'),
+              l10n.packetTitle,
               style: Theme.of(context).textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),

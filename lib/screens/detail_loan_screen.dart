@@ -25,16 +25,16 @@ class DetailLoanScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(l10n.text('deleteConfirmTitle')),
-        content: Text(l10n.text('deleteConfirmBody')),
+        title: Text(l10n.deleteConfirmTitle),
+        content: Text(l10n.deleteConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.text('cancel')),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.text('delete')),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -44,7 +44,7 @@ class DetailLoanScreen extends StatelessWidget {
       await controller.deleteLoan(loanId);
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.text('loanDeleted'))),
+        SnackBar(content: Text(l10n.loanDeleted)),
       );
       Navigator.pop(context);
     }
@@ -62,10 +62,10 @@ class DetailLoanScreen extends StatelessWidget {
         if (loan == null) {
           return Scaffold(
             appBar: AppBar(
-              title: Text(l10n.appBarTitle('detailLoanTitle')),
+              title: Text('#071 | ${l10n.detailLoanTitle}'),
               actions: [ThemeSwitchAction(controller: controller)],
             ),
-            body: Center(child: Text(l10n.text('emptyList'))),
+            body: Center(child: Text(l10n.emptyList)),
           );
         }
 
@@ -74,12 +74,12 @@ class DetailLoanScreen extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(l10n.appBarTitle('detailLoanTitle')),
+            title: Text('#071 | ${l10n.detailLoanTitle}'),
             actions: [
               ThemeSwitchAction(controller: controller),
               IconButton(
                 key: const Key('delete_loan_button'),
-                tooltip: l10n.text('delete'),
+                tooltip: l10n.delete,
                 icon: const Icon(Icons.delete_outline_rounded),
                 onPressed: () => _confirmDelete(context, l10n),
               ),
@@ -131,9 +131,7 @@ class DetailLoanScreen extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Text(
-                                      isBorrowed
-                                          ? l10n.text('borrowed')
-                                          : l10n.text('returned'),
+                                      isBorrowed ? l10n.borrowed : l10n.returned,
                                       style: TextStyle(
                                         color: statusColor,
                                         fontWeight: FontWeight.bold,
@@ -148,33 +146,33 @@ class DetailLoanScreen extends StatelessWidget {
                         const Divider(height: 28),
                         _DetailRow(
                           icon: Icons.person_outline,
-                          label: l10n.text('borrowerLabel'),
+                          label: l10n.borrowerLabel,
                           value: loan.borrowerName,
                         ),
                         _DetailRow(
                           icon: Icons.badge_outlined,
-                          label: l10n.text('nimLabel'),
+                          label: l10n.nimLabel,
                           value: '071',
                         ),
                         _DetailRow(
                           icon: Icons.science_outlined,
-                          label: l10n.text('labLabel'),
+                          label: l10n.labLabel,
                           value: loan.labName,
                         ),
                         _DetailRow(
                           icon: Icons.location_on_outlined,
-                          label: l10n.text('coordinatesLabel'),
+                          label: l10n.coordinatesLabel,
                           value: loan.formattedCoordinates,
                         ),
                         _DetailRow(
                           icon: Icons.schedule_rounded,
-                          label: l10n.text('borrowedAtLabel'),
+                          label: l10n.borrowedAtLabel,
                           value: _formatDateTime(loan.borrowedAt),
                         ),
                         if (loan.notes.isNotEmpty)
                           _DetailRow(
                             icon: Icons.note_outlined,
-                            label: l10n.text('notesLabel'),
+                            label: l10n.notesLabel,
                             value: loan.notes,
                           ),
                       ],
@@ -188,7 +186,7 @@ class DetailLoanScreen extends StatelessWidget {
                     await controller.toggleLoanStatus(loan.id);
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.text('statusUpdated'))),
+                      SnackBar(content: Text(l10n.statusUpdated)),
                     );
                   },
                   style: ElevatedButton.styleFrom(
@@ -202,9 +200,7 @@ class DetailLoanScreen extends StatelessWidget {
                         : Icons.assignment_return_rounded,
                   ),
                   label: Text(
-                    isBorrowed
-                        ? l10n.text('markReturned')
-                        : l10n.text('markBorrowed'),
+                    isBorrowed ? l10n.markReturned : l10n.markBorrowed,
                   ),
                 ),
               ],

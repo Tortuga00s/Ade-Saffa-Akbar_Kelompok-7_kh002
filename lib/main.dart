@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_localizations.dart';
 import 'providers/app_controller.dart';
 import 'screens/add_loan_screen.dart';
@@ -33,12 +32,7 @@ class LabLendApp extends StatelessWidget {
           themeMode: controller.themeMode,
           locale: controller.locale,
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           initialRoute: '/',
           onGenerateRoute: (settings) {
             switch (settings.name) {

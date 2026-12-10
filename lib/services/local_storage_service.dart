@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/lab_loan.dart';
 
 class LocalStorageService {
-  static const String _fileName = 'lab_loans_071.json';
+  static const String _fileName = 'lab_loans.json';
   static const String _themeKey = 'is_dark_mode_071';
   static const String _localeKey = 'locale_code_071';
 

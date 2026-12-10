@@ -23,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(ok ? l10n.text('syncSuccess') : l10n.text('syncFailed')),
+        content: Text(ok ? l10n.syncSuccess : l10n.syncFailed),
       ),
     );
   }
@@ -33,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await widget.controller.deleteLoan(item.id);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.text('loanDeleted'))),
+      SnackBar(content: Text(l10n.loanDeleted)),
     );
   }
 
@@ -66,11 +66,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
         return Scaffold(
           appBar: AppBar(
-            title: Text(l10n.appBarTitle('homeTitle')),
+            title: Text('#071 | ${l10n.homeTitle}'),
             actions: [
               ThemeSwitchAction(controller: widget.controller),
               IconButton(
-                tooltip: l10n.text('syncApi'),
+                tooltip: l10n.syncApi,
                 icon: const Icon(Icons.cloud_download_outlined),
                 onPressed: widget.controller.isLoading ? null : _handleSyncApi,
               ),
@@ -86,9 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Row(
                     children: [
                       ChoiceChip(
-                        label: Text(
-                          '${l10n.text('all')} (${allLoans.length})',
-                        ),
+                        label: Text('${l10n.all} (${allLoans.length})'),
                         selected: _returnedFilter == null,
                         onSelected: (_) =>
                             setState(() => _returnedFilter = null),
@@ -96,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(width: 8),
                       ChoiceChip(
                         label: Text(
-                          '${l10n.text('borrowed')} (${widget.controller.borrowedCount})',
+                          '${l10n.borrowed} (${widget.controller.borrowedCount})',
                         ),
                         selected: _returnedFilter == false,
                         onSelected: (_) =>
@@ -105,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(width: 8),
                       ChoiceChip(
                         label: Text(
-                          '${l10n.text('returned')} (${widget.controller.returnedCount})',
+                          '${l10n.returned} (${widget.controller.returnedCount})',
                         ),
                         selected: _returnedFilter == true,
                         onSelected: (_) =>
@@ -123,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Padding(
                               padding: const EdgeInsets.all(24),
                               child: Text(
-                                l10n.text('emptyList'),
+                                l10n.emptyList,
                                 textAlign: TextAlign.center,
                               ),
                             ),
@@ -179,7 +177,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             ),
                                             IconButton(
                                               key: Key('delete_item_${item.id}'),
-                                              tooltip: l10n.text('delete'),
+                                              tooltip: l10n.delete,
                                               padding: EdgeInsets.zero,
                                               constraints:
                                                   const BoxConstraints(),
@@ -207,8 +205,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                           ),
                                           child: Text(
                                             isBorrowed
-                                                ? l10n.text('borrowed')
-                                                : l10n.text('returned'),
+                                                ? l10n.borrowed
+                                                : l10n.returned,
                                             style: TextStyle(
                                               fontSize: 11,
                                               fontWeight: FontWeight.bold,
@@ -271,7 +269,7 @@ class _HomeScreenState extends State<HomeScreen> {
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () => Navigator.pushNamed(context, '/add'),
             icon: const Icon(Icons.add),
-            label: Text(l10n.text('navAdd')),
+            label: Text(l10n.navAdd),
           ),
         );
       },
